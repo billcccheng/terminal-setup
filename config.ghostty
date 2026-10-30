@@ -1,4 +1,5 @@
-theme = Warm Matrix
+theme = Emerald Synth
 font-family = "Monaco"
 shell-integration-features = no-cursor
 cursor-style = block
+cursor-color = #7aa2f7
