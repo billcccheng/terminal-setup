@@ -24,9 +24,17 @@ You can run it again safely.
 | --- | --- |
 | `ghostty/config` | `~/.config/ghostty/config` |
 | `ghostty/themes/Warm Matrix` | `~/.config/ghostty/themes/Warm Matrix` (to use it, add `theme = Warm Matrix` to the config) |
-| `starship/starship.toml` | `~/.config/starship.toml` |
+| `starship/customize.sh`, `starship/custom.toml` | `~/.config/starship.toml`, built from `starship preset tokyo-night`, then customized |
 | `tmux/.tmux.conf` | `~/.tmux.conf` (prefix is `C-f`) |
 | `vim/.vimrc`, `vim/colors/*` | `~/.vimrc`, `~/.vim/colors/` |
+
+## Starship prompt
+
+`install.sh` builds the prompt from the official [Tokyo Night preset](https://starship.rs/presets/tokyo-night), then `starship/customize.sh` changes it:
+- adds the Python virtualenv segment (settings in `starship/custom.toml`)
+- keeps the `❯` prompt character on the same line instead of a new one
+
+If a future preset update breaks one of these edits, the script prints a warning.
 
 ## Notes
 

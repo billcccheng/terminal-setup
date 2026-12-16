@@ -43,12 +43,23 @@ fi
 # --- Configs ------------------------------------------------------------------
 log "Installing config files"
 install_file "$REPO/tmux/.tmux.conf"           ~/.tmux.conf
-install_file "$REPO/starship/starship.toml"    ~/.config/starship.toml
 install_file "$REPO/ghostty/config"            ~/.config/ghostty/config
 install_file "$REPO/ghostty/themes/Warm Matrix" ~/.config/ghostty/themes/"Warm Matrix"
 install_file "$REPO/vim/.vimrc"                ~/.vimrc
 install_file "$REPO/vim/colors/monokai.vim"    ~/.vim/colors/monokai.vim
 install_file "$REPO/vim/colors/molokai.vim"    ~/.vim/colors/molokai.vim
+
+# --- Starship: tokyo-night preset + my tweaks -------------------------------------
+log "Generating starship.toml from the tokyo-night preset"
+if command -v starship >/dev/null 2>&1; then
+  tmpdir="$(mktemp -d)"
+  starship preset tokyo-night -o "$tmpdir/starship.toml"
+  "$REPO/starship/customize.sh" "$tmpdir/starship.toml"
+  install_file "$tmpdir/starship.toml" ~/.config/starship.toml
+  rm -rf "$tmpdir"
+else
+  log "starship not found; skipping prompt config"
+fi
 
 # --- tmux plugins (TPM installs the rest from .tmux.conf) ----------------------
 log "Installing TPM and tmux plugins"
