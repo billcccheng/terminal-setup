@@ -1,0 +1,10 @@
+
+# --- Custom additions (appended to the tokyo-night preset by install.sh) ---
+
+[python]
+symbol = ""
+style = "bg:#212736"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+format = '[[ $symbol ($virtualenv) ](fg:#769ff0 bg:#212736)]($style)'
